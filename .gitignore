@@ -1,0 +1,63 @@
+# -------------------------
+# Go Build Artifacts
+# -------------------------
+/bin/
+/build/
+/dist/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Compiled binary
+/doctogram-backend
+
+# -------------------------
+# Go Modules
+# -------------------------
+/vendor/
+go.sum
+
+# -------------------------
+# Logs
+# -------------------------
+*.log
+logs/
+log/
+
+# -------------------------
+# Environment Files
+# -------------------------
+.env
+.env.local
+.env.*
+!.env.example
+
+# -------------------------
+# Docker
+# -------------------------
+/pgdata/
+/minio_data/
+*.pid
+*.lock
+
+# -------------------------
+# IDE / Editors
+# -------------------------
+.vscode/
+.idea/
+*.swp
+*~
+
+# -------------------------
+# OS Files
+# -------------------------
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# Ent (generated code cache)
+# -------------------------
+ent/cache/
