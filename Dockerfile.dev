@@ -1,0 +1,27 @@
+# ===========================
+# Development Image with Hot Reload
+# ===========================
+FROM golang:1.25-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache git build-base
+
+# Install Air for auto reload
+RUN go install github.com/air-verse/air@latest
+
+# Copy go.mod only (go.sum does NOT exist yet)
+COPY go.mod ./
+
+# Attempt initial download (may be partial)
+RUN go mod download || true
+
+# Copy full source
+COPY . .
+
+# Now generate a full go.sum based on your actual code imports
+RUN go mod tidy
+
+EXPOSE 8000
+
+CMD ["air", "-c", ".air.toml"]
